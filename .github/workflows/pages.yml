@@ -1,0 +1,50 @@
+name: Deploy YouTube Guide to GitHub Pages
+
+# Publishes the static interactive guide in youtube-guide/ to GitHub Pages.
+# Production deploys run on merges to master. You can also trigger a manual
+# run from any branch with: gh workflow run pages.yml --ref <branch>
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "youtube-guide/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one Pages deployment at a time; never cancel an in-progress deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Allows this workflow to enable GitHub Pages itself on first run
+          # (equivalent to Settings -> Pages -> Source: GitHub Actions).
+          enablement-management: true
+
+      - name: Upload guide artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: youtube-guide
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
