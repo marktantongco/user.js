@@ -391,13 +391,11 @@ sandbox/automation token used to build this guide gets
    the complete guide in Notion-friendly Markdown (overview, text diagram, all 9 stages
    as **toggle headings + to-do checklists**, both scoring systems, deployment steps).
    In Notion: **Settings & members → Import → Markdown**, upload the file.
-2. **Live companion page:** a Notion page titled
-   *🎬 Beginner's Master Guide to YouTube (No Editing Skills)* was created in the
-   connected workspace (under **Marky Prompts Library**) with the live preview link,
-   stage checklists, and scoring rules as native Notion blocks — **link:
-   [Notion guide page](https://app.notion.com/p/Marky-Prompts-Library-49480195371d8344b541819c49ed5599)**
-   (parent library page; open it and select the guide page inside). *(See
-   `notion-guide.md` for the identical text if your workspace differs.)*
+2. **Live companion page:** [*🎬 Beginner's Master Guide to YouTube (No Editing
+   Skills)*](https://app.notion.com/p/Beginner-s-Master-Guide-to-YouTube-No-Editing-Skills-44080195371d81ba8f93ceef92ac5d93)
+   — created under **Marky Prompts Library** with the live preview link, all 9 stage
+   checklists (CRITICAL items in red), the 0.75 gate + Credit Score rules, and the
+   skills/deployment reference as native Notion blocks.
 3. **Manual copy:** open a stage in the live guide, click **Copy**, paste into a Notion
    code block — repeat per stage. The stage headings map 1:1 to Notion toggles (`>`),
    checklists map to to-dos (`- [ ]`), and the 💡 tips map to callouts.

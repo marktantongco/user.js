@@ -5,6 +5,7 @@
 > Tip: turn each Stage heading into a Toggle (`>`) to collapse finished stages, and duplicate the checklists per video project.
 
 **Live interactive guide:** https://marktantongco.github.io/user.js/
+**Live Notion companion page:** https://app.notion.com/p/Beginner-s-Master-Guide-to-YouTube-No-Editing-Skills-44080195371d81ba8f93ceef92ac5d93 (under Marky Prompts Library)
 **Full prompt texts:** `copy-ready-prompts.md` (in the repo's `youtube-guide/` folder) — or click **Copy** on any stage in the live guide.
 **Promise:** no camera, no editing timeline, no code written by you. You approve; the AI builds. Nothing publishes until you say yes.
 
