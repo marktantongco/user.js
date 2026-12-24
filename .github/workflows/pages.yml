@@ -39,7 +39,7 @@ jobs:
         with:
           # Allows this workflow to enable GitHub Pages itself on first run
           # (equivalent to Settings -> Pages -> Source: GitHub Actions).
-          enablement-management: true
+          enablement: true
 
       - name: Upload guide artifact
         uses: actions/upload-pages-artifact@v3
