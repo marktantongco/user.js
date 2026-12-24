@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YouTube Master Guide for Beginners — Make Videos Without Editing Skills</title>
+<style>
+  :root{
+    --bg:#0b0f1a; --panel:#121829; --panel2:#0f1525; --line:#23304d;
+    --txt:#e8eefc; --muted:#9fb0d0; --accent:#7c5cff; --accent2:#19d3a2;
+    --warn:#ffb020; --bad:#ff5d6c; --good:#19d3a2; --grad:linear-gradient(120deg,#7c5cff,#19d3a2);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#1a2340 0%,var(--bg) 55%);color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:var(--accent2);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 18px 80px}
+  header.hero{padding:34px 0 10px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#1b2440;border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;font-size:12px;color:var(--muted);letter-spacing:.3px}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:14px 0 8px;background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+  .sub{color:var(--muted);max-width:760px;font-size:16px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+  .pill{background:#15203a;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--txt)}
+  .pill b{color:var(--accent2)}
+
+  /* Sticky dashboard */
+  .dash{position:sticky;top:0;z-index:50;background:rgba(11,15,26,.86);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0;
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  @media(max-width:680px){.dash{grid-template-columns:1fr}}
+  .meter h4{margin:0 0 6px;font-size:12px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .scorebar{height:14px;background:#0c1222;border:1px solid var(--line);border-radius:999px;overflow:hidden;position:relative}
+  .scorefill{height:100%;width:300px;background:var(--grad);transition:width .5s ease;border-radius:999px}
+  .scorenum{font-size:30px;font-weight:800;display:flex;align-items:baseline;gap:8px}
+  .scorenum small{font-size:13px;color:var(--muted);font-weight:600}
+  .grade{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#0c1222}
+  .confbar{height:14px;background:#0c1222;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .conffill{height:100%;width:0%;background:linear-gradient(90deg,#ff5d6c,#ffb020,#19d3a2);transition:width .5s ease}
+  .verdict{margin-top:10px;font-weight:700;font-size:15px}
+
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+  nav.toc a{background:#121a30;border:1px solid var(--line);padding:8px 12px;border-radius:12px;font-size:13px;color:var(--txt)}
+  nav.toc a:hover{border-color:var(--accent)}
+
+  section.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;margin:18px 0;scroll-margin-top:120px}
+  section.stage h2{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:12px}
+  .num{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--grad);color:#06121f;
+    font-weight:800;display:grid;place-items:center;font-size:16px}
+  .lead{color:var(--muted);margin:6px 0 16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--accent2)}
+  .card ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+  .card ul li{margin:4px 0}
+  .tip{background:linear-gradient(180deg,#13233a,#101a2e);border:1px solid #2a3a5c;border-left:4px solid var(--warn);
+    border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px}
+  .tip b{color:var(--warn)}
+
+  .prompt{background:#0a0f1d;border:1px solid var(--line);border-radius:12px;padding:0;margin:12px 0;overflow:hidden}
+  .prompt .ph{display:flex;justify-content:space-between;align-items:center;background:#0e1526;
+    padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .prompt pre{margin:0;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:13px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0ff;max-height:340px;overflow:auto}
+  .copybtn{background:var(--grad);color:#06121f;border:0;border-radius:8px;padding:6px 12px;font-weight:700;
+    cursor:pointer;font-size:12px}
+  .copybtn:active{transform:translateY(1px)}
+
+  .check{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;font-size:14px}
+  .check input{margin-top:4px;accent-color:var(--accent2);width:18px;height:18px}
+  .check.crit{border-left:4px solid var(--bad)}
+  .check .tag{font-size:10px;color:var(--bad);border:1px solid var(--bad);border-radius:6px;padding:1px 6px;margin-left:auto}
+
+  details.q{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+  details.q summary{cursor:pointer;font-weight:700;font-size:14px}
+  details.q p{color:var(--muted);font-size:14px;margin:8px 0 0}
+
+  .sliders{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:680px){.sliders{grid-template-columns:1fr}}
+  .sliders label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+  .sliders input[type=range]{width:100%;accent-color:var(--accent)}
+
+  .share{background:var(--grad);color:#06121f;border-radius:var(--radius);padding:18px;margin-top:18px}
+  .share h3{margin:0 0 8px;color:#06121f}
+  .share textarea{width:100%;height:120px;border-radius:10px;border:0;padding:10px;font-family:inherit;font-size:13px;resize:vertical}
+
+  .footer{color:var(--muted);font-size:13px;margin-top:30px;text-align:center}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+  .dots{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#19d3a2;color:#06121f;
+    padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99}
+  .toast.show{opacity:1}
+  .levelbar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  .levelbar .lv{font-weight:800;color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">🎬 No camera · No editing skills · Copy-paste prompts</span>
+    <h1>The Beginner's Master Guide to YouTube (Without Editing a Single Clip)</h1>
+    <p class="sub">A step-by-step, interactive path that fuses the <b>youtube-agent-skill</b> (12 Claude skills), the
+      <b>"show, don't tell"</b> rule-file method that took one video from "cheap" to <b>193,000 views</b>, and the
+      <b>5 underused Claude skills</b> (Chief of Staff, Anatomy, Teach, Marketing Psychology, Last 30 Days).
+      You write zero code, film nothing, and edit nothing. The AI does the heavy lifting — you make the calls.</p>
+    <div class="pillrow">
+      <span class="pill">🟢 <b>Recommendation gate:</b> Publish only if confidence &gt; 0.75</span>
+      <span class="pill">💳 <b>Credit Score:</b> 300–850 rating</span>
+      <span class="pill">🤖 <b>Tools:</b> Claude + youtube-agent-skill</span>
+      <span class="pill">📋 <b>Every stage has copy-ready prompts</b></span>
+    </div>
+  </header>
+
+  <!-- STICKY DASHBOARD -->
+  <div class="dash">
+    <div class="meter">
+      <h4>💳 YouTube Credit Score</h4>
+      <div class="scorenum"><span id="scoreNum">300</span><small>/ 850</small>
+        <span class="grade" id="grade">F · Not ready</span></div>
+      <div class="scorebar"><div class="scorefill" id="scoreFill"></div></div>
+      <div class="levelbar" style="margin-top:8px">Creator level: <span class="lv" id="level">Newbie</span></div>
+    </div>
+    <div class="meter">
+      <h4>🟢 Publish Recommendation (confidence)</h4>
+      <div class="scorenum"><span id="confPct">0%</span></div>
+      <div class="confbar"><div class="conffill" id="confFill"></div></div>
+      <div class="verdict" id="verdict">Tick the boxes as you finish each stage →</div>
+    </div>
+  </div>
+
+  <nav class="toc">
+    <a href="#s0">0 · Mindset</a>
+    <a href="#s1">1 · Topic</a>
+    <a href="#s2">2 · Style file</a>
+    <a href="#s3">3 · Script</a>
+    <a href="#s4">4 · Title & Thumb</a>
+    <a href="#s5">5 · Make video</a>
+    <a href="#s6">6 · SEO</a>
+    <a href="#s7">7 · Shorts</a>
+    <a href="#s8">8 · Publish & loop</a>
+    <a href="#share">📤 Share</a>
+  </nav>
+
+  <!-- STAGE 0 -->
+  <section class="stage" id="s0">
+    <h2><span class="num">0</span> The One Rule That Changes Everything</h2>
+    <p class="lead">Before any tool, learn the lesson from the 193K-view case study: <b>don't tell the AI what you want — show it.</b></p>
+    <div class="grid2">
+      <div class="card">
+        <h3>❌ The beginner mistake</h3>
+        <ul>
+          <li>"Make it look nicer / more modern / less basic."</li>
+          <li>Vague words give the AI no target. Result: a video that's "basic with floating icons."</li>
+          <li>You burn hours, the video still feels cheap.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>✅ The master move</h3>
+        <ul>
+          <li>Give 3 videos you love. Let the AI study them frame by frame.</li>
+          <li>It writes down the rules (colors, timing, motion) as numbers — a <code>STYLE.md</code>.</li>
+          <li>It reads that file before every video. Quality becomes repeatable.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> "The topic is what makes them click; good editing is what makes them stay." Pick a strong topic first, then let the rule file handle the polish. Your Credit Score rewards both.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · Build your STYLE.md (the rule file)</span><button class="copybtn" data-copy="p0">Copy</button></div>
+<pre id="p0">You are my video editor. You make videos as code with Remotion, GSAP and Three.js.
+
+FIRST, LEARN MY STYLE
+1. I will give you 3 videos I love. Look at them frame by frame, not just a few frames.
+2. For each one, write down: colours, fonts, layout, how long each shot stays, how things move, transitions, sound.
+3. Save what they share as rules in a file called STYLE.md. Use numbers, not words like "nice" or "modern".
+4. Show me STYLE.md before you build anything. Read it before every new video.
+Copy the ideas, never their footage, logo or characters.
+
+RULES TO START WITH
+- The voiceover comes first. Get the time of every word from it.
+- Every visual lands on the word it belongs to.
+- Something new appears every 0.5 to 1.5 seconds.
+- No big empty areas. Nothing is ever completely still.
+- Only the important words on screen.
+- Every new section gets a different transition that fits the content.
+- Zoom only when there is a reason.
+- Use real screenshots and recordings when talking about a real thing.
+
+BEFORE THE FINAL RENDER
+- Make still pictures from every scene and look at each one.
+- List what looks empty, cut off, too small or wrong. Fix it, then check again.
+
+MY 3 VIDEOS: [paste links or files here]
+MY VOICEOVER: [add your audio file here]</pre>
+    </div>
+    <div class="check" data-weight="1" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>I understand "show, don't tell" and saved the STYLE.md starter prompt. <span class="tag">CRITICAL</span></div></div>
+  </section>
+
+  <!-- STAGE 1 -->
+  <section class="stage" id="s1">
+    <h2><span class="num">1</span> Pick a Topic That Clicks</h2>
+    <p class="lead">Topic drives the first click; editing drives the stay. Use trend + psychology research so you're not guessing.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>🔎 Research with skills</h3>
+        <ul>
+          <li><b>Last 30 Days</b> skill: dig Reddit, X, YouTube, TikTok for what people said about a topic last month.</li>
+          <li><b>/yt-ideas</b>: video ideas from what's beating its own niche numbers.</li>
+          <li><b>Chief of Staff</b> skill: give it one big goal ("grow a faceless tech channel") and it runs a team of agents in the background.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧠 Marketing Psychology</h3>
+        <ul>
+          <li>Use 50+ principles: <b>loss aversion</b>, <b>curiosity gap</b>, <b>specificity</b>, <b>social proof</b>.</li>
+          <li>Open with a gap: "Everybody uses X, but most are using it wrong."</li>
+          <li>Promise a concrete, numbered payoff ("5 skills barely anyone knows").</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> Validate demand before you build. If the <b>Last 30 Days</b> skill finds real, recent debate around your topic, your Credit Score's "topic" factor jumps. A safe, boring topic caps your score no matter how pretty the video is.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · Find a winning topic</span><button class="copybtn" data-copy="p1">Copy</button></div>
+<pre id="p1">Use the Last 30 Days skill. Research "[YOUR NICHE]" across Reddit, X, YouTube and TikTok for the past 30 days.
+Report:
+1. The 5 most debated questions people argued about.
+2. The 3 misconceptions everyone repeats (great for a curiosity-gap hook).
+3. One angle nobody has covered well yet.
+Then apply Marketing Psychology: for the best angle, write a one-line promise using loss aversion + a specific number.
+Do NOT film or edit anything. Return only the topic brief.</pre>
+    </div>
+    <div class="check" data-weight="2" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>I chose a topic with recent, proven demand (not a guess). <span class="tag">CRITICAL</span></div></div>
+    <div class="check" data-weight="1"><input type="checkbox" class="cb"/>
+      <div>My topic has a clear curiosity-gap or loss-aversion angle.</div></div>
+    <details class="q"><summary>🤔 Quick check: which opening wins more clicks?</summary>
+      <p>A) "Today I'll talk about productivity tools." &nbsp; B) "Everybody tells you to use Claude skills — but 90% are using the same 5. Here are 5 nobody knows." → <b>B</b> wins: specificity + curiosity gap + implied loss.</p></details>
+  </section>
+
+  <!-- STAGE 2 -->
+  <section class="stage" id="s2">
+    <h2><span class="num">2</span> Build Your Style File (No Design Skills)</h2>
+    <p class="lead">Turn your 3 favorite videos into a repeatable rule book. This is the file the case study grew to 172 lines.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>📐 What goes in STYLE.md</h3>
+        <ul>
+          <li>Colors (hex), font, on-screen text size.</li>
+          <li>Shot length range (e.g. 0.5–1.5s).</li>
+          <li>Motion style, transition rules, sound.</li>
+          <li>"Never leave the screen empty" — a hard rule.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧬 Anatomy & Teach skills</h3>
+        <ul>
+          <li><b>Anatomy</b>: ask Claude to explain a technical topic as an interactive model you can play with.</li>
+          <li><b>Teach</b>: tell it what you want to learn; it becomes your tutor, writes lessons + cheat sheets, and remembers where you left off.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> Keep the file as <b>numbers, not adjectives</b>. "Modern" means nothing to code. "New visual every 0.8s, max 12% empty space, accent #19D3A2" means everything. Your Credit Score's "retention/rule" factor reads this file.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · Generate STYLE.md from 3 videos</span><button class="copybtn" data-copy="p2">Copy</button></div>
+<pre id="p2">Study these 3 videos frame by frame: [LINK 1] [LINK 2] [LINK 3].
+For each, extract as NUMBERS (no adjectives):
+- Dominant & accent colors (hex)
+- Font and on-screen text size
+- Average shot length (seconds) and range
+- Motion speed and easing style
+- Transition types between sections
+- Sound design (music bed, sfx, silence)
+Find what all 3 share. Write those shared rules into STYLE.md (numbered list).
+Then show me STYLE.md and wait for my OK before any build.</pre>
+    </div>
+    <div class="check" data-weight="2" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>I gave 3 example videos and got a numbered STYLE.md. <span class="tag">CRITICAL</span></div></div>
+    <div class="check" data-weight="1"><input type="checkbox" class="cb"/>
+      <div>My STYLE.md has a "never empty screen / new visual every ~1s" rule.</div></div>
+  </section>
+
+  <!-- STAGE 3 -->
+  <section class="stage" id="s3">
+    <h2><span class="num">3</span> Write the Script — Voice First</h2>
+    <p class="lead">In the case study, nothing started until the voiceover existed. The AI then timestamps every word so visuals land exactly on time.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>✍️ Use the skills</h3>
+        <ul>
+          <li><b>/yt-script</b>: full script in your voice, with timestamps. It reads your retention notes first.</li>
+          <li><b>/yt-hook</b>: 3 openings for the first 15s + what's on screen in second one.</li>
+          <li><b>/yt-human</b>: strips the "AI tells" out of the draft.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🎙️ Voiceover order</h3>
+        <ul>
+          <li>Record or generate the voice first (ElevenLabs / your own mic).</li>
+          <li>Get word-level timings (Whisper / Faster-Whisper).</li>
+          <li>Every visual is timed to a word — no floating guesswork.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> Front-load value. The case study's retention drop happened during a long "story about me" intro. Start on step one. Your Credit Score rewards a strong hook and tight script.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · Script + hook (voice-first)</span><button class="copybtn" data-copy="p3">Copy</button></div>
+<pre id="p3">/yt-script
+Topic: [YOUR TOPIC]
+Audience: absolute beginners, no skills needed.
+Tone: friendly, specific, a little playful.
+Length: 60–90 seconds (vertical Short) OR [X] minutes (long).
+Reference my STYLE.md and my voice.md (attached).
+Include word-level timestamps.
+Then run /yt-hook for the first 15 seconds and /yt-human to remove AI tells.
+Return: script, hook options, and a one-line "what's on screen" for second 1.</pre>
+    </div>
+    <div class="check" data-weight="2" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>Script is written (voice-first) with timestamps + hook. <span class="tag">CRITICAL</span></div></div>
+    <div class="check" data-weight="1"><input type="checkbox" class="cb"/>
+      <div>I humanized the script and the first 15s hook is strong.</div></div>
+  </section>
+
+  <!-- STAGE 4 -->
+  <section class="stage" id="s4">
+    <h2><span class="num">4</span> Titles & Thumbnails (The Click)</h2>
+    <p class="lead">Even a great video dies with a weak title/thumbnail. Generate options and A/B test them.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>🏷️ /yt-title</h3>
+        <ul>
+          <li>10 titles from 30 proven formulas, checked the way a phone shows them (truncation!).</li>
+          <li>Mix curiosity gap + number + benefit.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🖼️ /yt-thumb</h3>
+        <ul>
+          <li>3 thumbnails to test, built from your own sharpest frames.</li>
+          <li>1280×720, under 2MB, high contrast, big readable text.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> Test 3 thumbnails, keep the winner. Pair a "pattern-break" thumbnail with a curiosity-gap title. This is your Credit Score's biggest single lever for CTR.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · 10 titles + 3 thumbnails</span><button class="copybtn" data-copy="p4">Copy</button></div>
+<pre id="p4">/yt-title
+Script summary: [PASTE 2 SENTENCES]
+Apply Marketing Psychology: loss aversion, curiosity gap, specificity.
+Give 10 titles from different formulas. Flag which get cut off on mobile.
+Then /yt-thumb: make 3 test thumbnails from my sharpest frames.
+Style must match STYLE.md. 1280x720, <2MB, high contrast, max 4 words on thumb.</pre>
+    </div>
+    <div class="check" data-weight="2" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>I have 10 titles + 3 test thumbnails. <span class="tag">CRITICAL</span></div></div>
+    <div class="check" data-weight="1"><input type="checkbox" class="cb"/>
+      <div>My pick survives mobile truncation and matches STYLE.md.</div></div>
+  </section>
+
+  <!-- STAGE 5 -->
+  <section class="stage" id="s5">
+    <h2><span class="num">5</span> Make the Video — Zero Editing</h2>
+    <p class="lead">Three beginner-friendly paths. All use your STYLE.md so the result looks intentional, not cheap.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>🅰️ AI video-as-code (case study method)</h3>
+        <ul>
+          <li>Claude writes Remotion + GSAP + Three.js code that draws every frame.</li>
+          <li>Voiceover → word timings → scenes → self-check stills → render.</li>
+          <li>No film, no timeline editing. You approve, it builds.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🅱️ Faceless / no-edit shortcuts</h3>
+        <ul>
+          <li>Text-to-video or slideshow tools driven by your script + STYLE.md.</li>
+          <li>Screen-record the real product (rule: "use real screenshots when talking about a real thing").</li>
+          <li>Let /yt-shorts + AI captions do the rest.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> The case study's turning point was making the AI <b>check its own work</b>: "take stills of every scene, list what's empty or wrong, fix it, check again." Paste that instruction into every build. It's why one video hit 193K and another (skipped checks) got 6K.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · Build the video as code (no editing)</span><button class="copybtn" data-copy="p5">Copy</button></div>
+<pre id="p5">Build my video as code with Remotion + GSAP + Three.js.
+Read STYLE.md first (attached). Voiceover + word timings attached.
+Rules (non-negotiable):
+- Every visual lands on its word.
+- New visual every 0.5–1.5s. No big empty areas. Never fully still.
+- Different transition per section.
+BEFORE final render: make stills of every scene, list what's empty/cut-off/too-small/wrong, fix, then re-check.
+Show me the stills and the fix list. Do NOT render final until I say go.</pre>
+    </div>
+    <div class="check" data-weight="2" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>Video is built using STYLE.md + self-check stills. <span class="tag">CRITICAL</span></div></div>
+    <div class="check" data-weight="1"><input type="checkbox" class="cb"/>
+      <div>I reviewed the stills and approved the final render.</div></div>
+  </section>
+
+  <!-- STAGE 6 -->
+  <section class="stage" id="s6">
+    <h2><span class="num">6</span> SEO & Description (Get Found)</h2>
+    <p class="lead">Chapters + tags + hashtags, checked against YouTube's rules, so search and Suggested pick you up.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>🔍 /yt-seo</h3>
+        <ul>
+          <li>Description with timestamps/chapters, tags, hashtags.</li>
+          <li>Validated against YouTube length & rule limits.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📎 What to include</h3>
+        <ul>
+          <li>Free resources (like the STYLE.md starter) in the description.</li>
+          <li>Clear chapters so viewers jump to value.</li>
+          <li>Links to tools (Claude Code, Remotion, ElevenLabs).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> Put the freebie early in the description — it earns comments, saves, and return visits, all of which lift rank. Your Credit Score's "SEO" factor rewards a complete, rule-checked description.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · SEO description + chapters</span><button class="copybtn" data-copy="p6">Copy</button></div>
+<pre id="p6">/yt-seo
+Video title: [TITLE]
+Script/summary: [PASTE]
+Length: [MM:SS]
+Write a YouTube description with:
+- Hook line + free resource (STYLE.md starter)
+- Timestamped chapters
+- 8–12 tags + 3 hashtags
+Check against YouTube's description rules (length, link policy). Return final text.</pre>
+    </div>
+    <div class="check" data-weight="1" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>Description + chapters + tags done and rule-checked. <span class="tag">CRITICAL</span></div></div>
+  </section>
+
+  <!-- STAGE 7 -->
+  <section class="stage" id="s7">
+    <h2><span class="num">7</span> Turn One Video Into Five Shorts</h2>
+    <p class="lead">Every long video becomes 5 vertical Shorts with burned-in captions — compounding reach with no extra filming.</p>
+    <div class="card">
+      <h3>✂️ /yt-shorts</h3>
+      <ul>
+        <li>5 Shorts per long video: vertical 9:16, captions burned in.</li>
+        <li>Each clips a different high-value moment.</li>
+        <li>Reuses your STYLE.md so they feel like one brand.</li>
+      </ul>
+    </div>
+    <div class="tip"><b>Tip:</b> Lead each Short with its own micro-hook (re-run /yt-hook per clip). Shorts are your cheapest discovery engine and a direct Credit Score boost for "repurpose."</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · 5 Shorts from one video</span><button class="copybtn" data-copy="p7">Copy</button></div>
+<pre id="p7">/yt-shorts
+Source video: [FILE]
+Make 5 vertical Shorts (9:16) with captions burned in.
+Each clips a different high-value moment and opens with its own micro-hook.
+Match STYLE.md. Return 5 titles + the captioned clips (or the code to render them).</pre>
+    </div>
+    <div class="check" data-weight="1"><input type="checkbox" class="cb"/>
+      <div>I made 5 Shorts with captions from the long video.</div></div>
+  </section>
+
+  <!-- STAGE 8 -->
+  <section class="stage" id="s8">
+    <h2><span class="num">8</span> Publish, Reply, Learn, Plan — The Loop</h2>
+    <p class="lead">You upload. The skills help, but nothing goes live until you say yes. Then you learn and repeat.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>🔁 The feedback loop</h3>
+        <ul>
+          <li><b>/yt-retention</b>: finds the exact second people leave + why → goes in retention notes.</li>
+          <li><b>/yt-stats</b>: your week — what to repeat, what to stop.</li>
+          <li><b>/yt-plan</b>: upload week timed to when viewers are online.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>💬 Stay human</h3>
+        <ul>
+          <li><b>/yt-reply</b>: drafts replies in your voice; posts only on your approval.</li>
+          <li>Feed retention notes back into the next /yt-script.</li>
+          <li>Update STYLE.md as your taste sharpens.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><b>Tip:</b> The case study was honest: the 193K video was followed by 28K and 6K. Topic carried the first; consistency + the loop carried the channel. Run <b>/yt-retention</b> on every upload — it's the highest-ROI habit for your Credit Score.</div>
+    <div class="prompt">
+      <div class="ph"><span>COPY-READY · Retention → next script loop</span><button class="copybtn" data-copy="p8">Copy</button></div>
+<pre id="p8">/yt-retention  (reads my YouTube Studio, finds where viewers drop off + why)
+Save findings to retention-notes.md.
+Then /yt-stats for the week, and /yt-plan for next upload timing.
+Next time I run /yt-script, read retention-notes.md FIRST and fix the weak moment in the opening.
+Nothing is posted without my yes.</pre>
+    </div>
+    <div class="check" data-weight="1" data-crit="1"><input type="checkbox" class="cb"/>
+      <div>I set a retention → next-script loop (nothing auto-posts). <span class="tag">CRITICAL</span></div></div>
+
+    <h3 style="margin-top:18px">🎚️ Rate your video's quality (drives the Credit Score)</h3>
+    <div class="sliders">
+      <div><label>Topic demand & fit (0–100)</label><input type="range" min="0" max="100" value="50" id="slTopic" class="qual"/></div>
+      <div><label>Hook strength, first 15s (0–100)</label><input type="range" min="0" max="100" value="50" id="slHook" class="qual"/></div>
+      <div><label>Thumbnail curiosity / CTR (0–100)</label><input type="range" min="0" max="100" value="50" id="slThumb" class="qual"/></div>
+    </div>
+  </section>
+
+  <!-- SHARE -->
+  <section class="stage" id="share">
+    <h2><span class="num">📤</span> Share Your Creator Card</h2>
+    <p class="lead">Brag a little. Copy your card and share what you built — fun, and it keeps you accountable.</p>
+    <div class="share">
+      <h3>Your YouTube Creator Card</h3>
+      <textarea id="shareText" readonly></textarea>
+      <button class="copybtn" id="copyShare" style="margin-top:10px">Copy my card</button>
+    </div>
+    <div class="legend">
+      <span><span class="dots" style="background:#19d3a2"></span>Confidence &gt; 75% = Green light to publish</span>
+      <span><span class="dots" style="background:#7c5cff"></span>Credit Score 300–850, letter A–F</span>
+      <span><span class="dots" style="background:#ff5d6c"></span>Red items are CRITICAL gates</span>
+    </div>
+  </section>
+
+  <div class="footer">
+    Built for beginners · No camera · No editing skills · Powered by the youtube-agent-skill + "show, don't tell" method.<br/>
+    Nothing posts to YouTube until you approve it. Your Credit Score and 0.75 confidence gate are coaching tools, not guarantees of views.
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const cb = document.querySelectorAll('.cb');
+const sl = document.querySelectorAll('.qual');
+const scoreNum = document.getElementById('scoreNum');
+const scoreFill = document.getElementById('scoreFill');
+const grade = document.getElementById('grade');
+const confPct = document.getElementById('confPct');
+const confFill = document.getElementById('confFill');
+const verdict = document.getElementById('verdict');
+const level = document.getElementById('level');
+const shareText = document.getElementById('shareText');
+
+function totalWeights(){
+  let t=0; document.querySelectorAll('.check').forEach(c=>{t+=parseFloat(c.dataset.weight||1)}); return t;
+}
+function checkedWeights(){
+  let s=0; document.querySelectorAll('.check').forEach(c=>{ if(c.querySelector('input').checked) s+=parseFloat(c.dataset.weight||1);}); return s;
+}
+function avgQual(){
+  let s=0,n=0; sl.forEach(x=>{s+=+x.value;n++}); return n? s/n : 50;
+}
+function gradeFor(score){
+  if(score>=800) return ['A+ · Excellent','#19d3a2'];
+  if(score>=750) return ['A · Strong','#19d3a2'];
+  if(score>=700) return ['B · Good','#9be36b'];
+  if(score>=650) return ['C · Fair','#ffb020'];
+  if(score>=600) return ['D · Weak','#ff8a3d'];
+  return ['F · Not ready','#ff5d6c'];
+}
+function levelFor(c){
+  if(c>=0.9) return 'YouTube Pro';
+  if(c>=0.75) return 'Rising Creator';
+  if(c>=0.5) return 'Getting There';
+  if(c>=0.25) return 'Apprentice';
+  return 'Newbie';
+}
+function recalc(){
+  const t=totalWeights(); const done=checkedWeights();
+  const conf = t? done/t : 0;
+  // Credit score: readiness (300 + 550*conf) adjusted by quality sliders (±60)
+  const readiness = 300 + 550*conf;
+  const q = (avgQual()-50)/50; // -1..1
+  let score = Math.round(readiness + q*60);
+  score = Math.max(300, Math.min(850, score));
+  scoreNum.textContent = score;
+  scoreFill.style.width = ((score-300)/550*100)+'%';
+  const g = gradeFor(score); grade.textContent = g[0]; grade.style.color = g[1];
+  const pct = Math.round(conf*100);
+  confPct.textContent = pct+'%';
+  confFill.style.width = pct+'%';
+  level.textContent = levelFor(conf);
+  // Verdict with 0.75 threshold
+  const critMissing = [...document.querySelectorAll('.check[data-crit="1"] input')].filter(i=>!i.checked).length;
+  if(conf>0.75 && critMissing===0){
+    verdict.innerHTML = '🟢 <span style="color:#19d3a2">GREEN LIGHT — Publish & promote. Confidence '+(conf*100).toFixed(0)+'% (&gt;0.75). Credit '+score+'.</span>';
+  } else if(conf>0.75 && critMissing>0){
+    verdict.innerHTML = '🟡 Confidence '+(conf*100).toFixed(0)+'% but '+critMissing+' critical gate(s) unchecked. Finish those first.';
+  } else {
+    const need = Math.ceil((0.75 - conf)*t);
+    verdict.innerHTML = '🔴 Not yet — confidence '+(conf*100).toFixed(0)+'%. Need '+(0.75*100).toFixed(0)+'% (&gt;0.75). Finish ~'+need+' more weighted step(s).';
+  }
+  buildShare(score, pct, conf);
+}
+function buildShare(score, pct, conf){
+  const g = gradeFor(score)[0].split(' · ')[0];
+  const green = (conf>0.75);
+  shareText.value =
+`🎬 My YouTube Creator Card
+💳 Credit Score: ${score}/850 (${g})
+🟢 Publish confidence: ${pct}% ${green?'(GREEN LIGHT ✅)':'(keep building ⚠️)'}
+📚 Built with the Beginner Master Guide:
+   - show, don't tell → STYLE.md rule file
+   - youtube-agent-skill (12 Claude skills)
+   - 5 underused skills (Chief of Staff, Anatomy, Teach, Marketing Psychology, Last 30 Days)
+🚀 No camera. No editing. Just prompts + approvals.
+#YouTube #AIVideo #Claude`;
+}
+cb.forEach(c=>c.addEventListener('change',recalc));
+sl.forEach(x=>x.addEventListener('input',recalc));
+
+// copy buttons
+document.querySelectorAll('.copybtn[data-copy]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const txt=document.getElementById(b.dataset.copy).innerText;
+    navigator.clipboard.writeText(txt).then(()=>toast('Prompt copied!'));
+  });
+});
+document.getElementById('copyShare').addEventListener('click',()=>{
+  navigator.clipboard.writeText(shareText.value).then(()=>toast('Card copied!'));
+});
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1400);}
+recalc();
+</script>
+</body>
+</html>
